@@ -69,3 +69,8 @@ fieldset,
 input[type="number"] {
   width: 6rem;
 }
+
+main ol {
+  display: grid;
+  gap: 0.75rem;
+}

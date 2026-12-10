@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { TransportProvider } from "@connectrpc/connect-query";
 import { createConnectTransport } from "@connectrpc/connect-web";
+import { DispatchPage } from "./dispatch";
 import { DriversPage } from "./drivers";
 import { OrdersPage } from "./orders";
 import { PayoutPage } from "./payouts";
@@ -23,6 +24,7 @@ function Layout() {
     <>
       <nav>
         <Link to="/orders">受注</Link>
+        <Link to="/dispatch">配車</Link>
         <Link to="/shippers">荷主</Link>
         <Link to="/drivers">ドライバー</Link>
         <Link to="/vehicles">車両</Link>
@@ -43,6 +45,7 @@ const routeTree = rootRoute.addChildren([
     },
   }),
   createRoute({ getParentRoute: () => rootRoute, path: "/orders", component: OrdersPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/dispatch", component: DispatchPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/shippers", component: ShippersPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/drivers", component: DriversPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/vehicles", component: VehiclesPage }),

@@ -47,9 +47,13 @@ export function nameOf(list: { id: string; name: string }[], id: string) {
 
 // Assigning changes both a trip and its deliveries' status, so every change refreshes orders and trips.
 // A rejected change refreshes too, so its message reads against the current status.
-export function useDeliveryMutation<I extends DescMessage, O extends DescMessage>(method: DescMethodUnary<I, O>) {
+export function useDeliveryMutation<I extends DescMessage, O extends DescMessage>(
+  method: DescMethodUnary<I, O>,
+  mutationKey?: string[],
+) {
   const queryClient = useQueryClient();
   return useMutation(method, {
+    mutationKey,
     onSettled: () =>
       Promise.all(
         [OrderService, TripService].map((schema) =>
