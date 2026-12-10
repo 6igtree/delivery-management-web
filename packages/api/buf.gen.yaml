@@ -2,7 +2,7 @@ version: v2
 clean: true
 inputs:
   - git_repo: https://github.com/6igtree/delivery-management-api.git
-    branch: main
+    branch: feat/orders
     subdir: proto
 plugins:
   - local: protoc-gen-es
