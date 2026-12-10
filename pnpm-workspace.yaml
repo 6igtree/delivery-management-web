@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Install only versions published at least a day ago (minutes).
+minimumReleaseAge: 1440
+saveExact: true

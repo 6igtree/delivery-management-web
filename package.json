@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "generate": "pnpm -r generate",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build"
+  }
+}
