@@ -2,7 +2,7 @@ version: v2
 clean: true
 inputs:
   - git_repo: https://github.com/6igtree/delivery-management-api.git
-    branch: feat/master-data
+    branch: main
     subdir: proto
 plugins:
   - remote: buf.build/bufbuild/es:v2.17.0
