@@ -5,6 +5,6 @@ inputs:
     branch: main
     subdir: proto
 plugins:
-  - remote: buf.build/bufbuild/es:v2.17.0
+  - local: protoc-gen-es
     out: src
     opt: target=ts
