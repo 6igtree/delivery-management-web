@@ -14,6 +14,7 @@ import { createConnectTransport } from "@connectrpc/connect-web";
 import { DriversPage } from "./drivers";
 import { PayoutPage } from "./payouts";
 import { ShippersPage } from "./shippers";
+import { VehiclesPage } from "./vehicles";
 import "./style.css";
 
 function Layout() {
@@ -22,6 +23,7 @@ function Layout() {
       <nav>
         <Link to="/shippers">荷主</Link>
         <Link to="/drivers">ドライバー</Link>
+        <Link to="/vehicles">車両</Link>
         <Link to="/payouts">支払い</Link>
       </nav>
       <Outlet />
@@ -40,6 +42,7 @@ const routeTree = rootRoute.addChildren([
   }),
   createRoute({ getParentRoute: () => rootRoute, path: "/shippers", component: ShippersPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/drivers", component: DriversPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/vehicles", component: VehiclesPage }),
   createRoute({ getParentRoute: () => rootRoute, path: "/payouts", component: PayoutPage }),
 ]);
 const router = createRouter({ routeTree });
