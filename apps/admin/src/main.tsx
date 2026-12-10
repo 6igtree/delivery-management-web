@@ -1,13 +1,48 @@
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRootRoute, createRoute, createRouter, RouterProvider } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  Link,
+  Outlet,
+  redirect,
+  RouterProvider,
+} from "@tanstack/react-router";
 import { TransportProvider } from "@connectrpc/connect-query";
 import { createConnectTransport } from "@connectrpc/connect-web";
+import { DriversPage } from "./drivers";
 import { PayoutPage } from "./payouts";
+import { ShippersPage } from "./shippers";
+import "./style.css";
 
-const rootRoute = createRootRoute();
-const indexRoute = createRoute({ getParentRoute: () => rootRoute, path: "/", component: PayoutPage });
-const router = createRouter({ routeTree: rootRoute.addChildren([indexRoute]) });
+function Layout() {
+  return (
+    <>
+      <nav>
+        <Link to="/shippers">荷主</Link>
+        <Link to="/drivers">ドライバー</Link>
+        <Link to="/payouts">支払い</Link>
+      </nav>
+      <Outlet />
+    </>
+  );
+}
+
+const rootRoute = createRootRoute({ component: Layout });
+const routeTree = rootRoute.addChildren([
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/",
+    beforeLoad: () => {
+      throw redirect({ to: "/shippers" });
+    },
+  }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/shippers", component: ShippersPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/drivers", component: DriversPage }),
+  createRoute({ getParentRoute: () => rootRoute, path: "/payouts", component: PayoutPage }),
+]);
+const router = createRouter({ routeTree });
 
 const transport = createConnectTransport({ baseUrl: import.meta.env.VITE_API_URL || "http://localhost:8080" });
 const queryClient = new QueryClient();
