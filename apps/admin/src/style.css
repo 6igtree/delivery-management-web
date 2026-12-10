@@ -42,3 +42,30 @@ main ul {
 [role="alert"] {
   color: #b00020;
 }
+
+main.wide {
+  max-width: 72rem;
+}
+
+fieldset,
+.fields {
+  flex-basis: 100%;
+}
+
+.fields {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.fields > div,
+.summary,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+input[type="number"] {
+  width: 6rem;
+}
