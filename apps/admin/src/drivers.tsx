@@ -5,7 +5,7 @@ import { MasterList } from "./master-list";
 export function DriversPage() {
   const list = useQuery(DriverService.method.listDrivers);
   return (
-    <main>
+    <div className="legacy">
       <h1>ドライバー</h1>
       <MasterList
         rows={list.data?.drivers}
@@ -15,6 +15,6 @@ export function DriversPage() {
         update={DriverService.method.updateDriver}
         toUpdate={({ id, name }) => ({ driver: { id, name } })}
       />
-    </main>
+    </div>
   );
 }

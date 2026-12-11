@@ -1,38 +1,17 @@
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  createRootRoute,
-  createRoute,
-  createRouter,
-  Link,
-  Outlet,
-  redirect,
-  RouterProvider,
-} from "@tanstack/react-router";
+import { createRootRoute, createRoute, createRouter, redirect, RouterProvider } from "@tanstack/react-router";
 import { TransportProvider } from "@connectrpc/connect-query";
 import { createConnectTransport } from "@connectrpc/connect-web";
+import { AppFrame, Screen } from "./app-frame";
 import { DriversPage } from "./drivers";
 import { PayoutPage } from "./payouts";
 import { ShippersPage } from "./shippers";
 import { VehiclesPage } from "./vehicles";
 import "./index.css";
-import "./style.css";
+import "./legacy.css";
 
-function Layout() {
-  return (
-    <>
-      <nav>
-        <Link to="/shippers">荷主</Link>
-        <Link to="/drivers">ドライバー</Link>
-        <Link to="/vehicles">車両</Link>
-        <Link to="/payouts">支払い</Link>
-      </nav>
-      <Outlet />
-    </>
-  );
-}
-
-const rootRoute = createRootRoute({ component: Layout });
+const rootRoute = createRootRoute({ component: AppFrame });
 const routeTree = rootRoute.addChildren([
   createRoute({
     getParentRoute: () => rootRoute,
@@ -41,10 +20,42 @@ const routeTree = rootRoute.addChildren([
       throw redirect({ to: "/shippers" });
     },
   }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/shippers", component: ShippersPage }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/drivers", component: DriversPage }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/vehicles", component: VehiclesPage }),
-  createRoute({ getParentRoute: () => rootRoute, path: "/payouts", component: PayoutPage }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/shippers",
+    component: () => (
+      <Screen>
+        <ShippersPage />
+      </Screen>
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/drivers",
+    component: () => (
+      <Screen>
+        <DriversPage />
+      </Screen>
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/vehicles",
+    component: () => (
+      <Screen>
+        <VehiclesPage />
+      </Screen>
+    ),
+  }),
+  createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/payouts",
+    component: () => (
+      <Screen>
+        <PayoutPage />
+      </Screen>
+    ),
+  }),
 ]);
 const router = createRouter({ routeTree });
 

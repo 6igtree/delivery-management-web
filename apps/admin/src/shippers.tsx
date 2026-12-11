@@ -5,7 +5,7 @@ import { MasterList } from "./master-list";
 export function ShippersPage() {
   const list = useQuery(ShipperService.method.listShippers);
   return (
-    <main>
+    <div className="legacy">
       <h1>荷主</h1>
       <MasterList
         rows={list.data?.shippers}
@@ -15,6 +15,6 @@ export function ShippersPage() {
         update={ShipperService.method.updateShipper}
         toUpdate={({ id, name }) => ({ shipper: { id, name } })}
       />
-    </main>
+    </div>
   );
 }

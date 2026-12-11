@@ -6,7 +6,7 @@ export function VehiclesPage() {
   const types = useQuery(VehicleService.method.listVehicleTypes);
   const vehicles = useQuery(VehicleService.method.listVehicles);
   return (
-    <main>
+    <div className="legacy">
       <h1>車両と車種</h1>
       <h2>車種</h2>
       <MasterList
@@ -28,6 +28,6 @@ export function VehiclesPage() {
         update={VehicleService.method.updateVehicle}
         toUpdate={(vehicle) => ({ vehicle })}
       />
-    </main>
+    </div>
   );
 }

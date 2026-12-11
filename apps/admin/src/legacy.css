@@ -1,0 +1,36 @@
+@reference "./index.css";
+
+/*
+ * Keeps the pages that predate the style tile usable inside the frame.
+ * Delete each page's .legacy class when it is rebuilt with the components,
+ * and this file with the last one.
+ */
+@layer components {
+  .legacy {
+    @apply grid max-w-160 content-start gap-3 p-6;
+  }
+  .legacy h1 {
+    @apply hidden;
+  }
+  .legacy h2 {
+    @apply mt-4 text-14 font-semibold;
+  }
+  .legacy form {
+    @apply flex flex-wrap items-center gap-2;
+  }
+  .legacy ul {
+    @apply grid gap-2;
+  }
+  .legacy label {
+    @apply flex items-center gap-2 text-gray-700;
+  }
+  .legacy :where(input, select) {
+    @apply h-8 rounded-md border border-input bg-background px-3 outline-none hover:border-gray-300 focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/24;
+  }
+  .legacy button {
+    @apply h-7 rounded-md border border-input bg-background px-3 font-medium shadow-control hover:bg-muted active:bg-accent disabled:border-border disabled:bg-muted disabled:text-gray-400 disabled:shadow-none;
+  }
+  .legacy [role="alert"] {
+    @apply text-attn;
+  }
+}

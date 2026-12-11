@@ -17,7 +17,7 @@ export function PayoutPage() {
   const error = start.error ?? approve.error ?? payout.error;
 
   return (
-    <main style={{ fontFamily: "system-ui", maxWidth: 420, margin: "2rem auto", display: "grid", gap: "1rem" }}>
+    <div className="legacy" style={{ maxWidth: 420, margin: "2rem auto", display: "grid", gap: "1rem" }}>
       <h1>外注への支払い</h1>
       <label>
         支払先 ID <input value={payeeId} onChange={(e) => setPayeeId(e.target.value)} />
@@ -35,6 +35,6 @@ export function PayoutPage() {
       </div>
       <p>状態: {status === undefined ? "—" : PayoutStatus[status]}</p>
       {error && <p role="alert">{error.message}</p>}
-    </main>
+    </div>
   );
 }
