@@ -1,42 +1,36 @@
-import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { CheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon, XIcon } from "lucide-react"
+import { cn } from "cn"
+
+import { buttonVariants } from "@/components/ui/button"
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      theme="light"
       className="toaster group"
       icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
+        success: <CheckIcon />,
+        info: <InfoIcon />,
+        warning: <TriangleAlertIcon />,
+        error: <OctagonXIcon />,
+        loading: <Loader2Icon className="animate-spin" />,
+        close: <XIcon />,
       }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
+      style={{ "--width": "360px" } as React.CSSProperties}
       toastOptions={{
+        unstyled: true,
         classNames: {
-          toast: "cn-toast",
+          toast:
+            "flex min-h-12 w-(--width) items-center gap-3 rounded-lg bg-popover py-2 pr-2 pl-3 text-13 text-popover-foreground shadow-pop",
+          icon: "flex shrink-0 text-gray-500 [&_svg]:size-3.5",
+          content: "flex flex-1 flex-col",
+          description: "text-12 text-muted-foreground",
+          actionButton: buttonVariants({ variant: "ghost", size: "sm" }),
+          cancelButton: buttonVariants({ variant: "ghost", size: "sm" }),
+          closeButton: cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "order-last"),
+          error: "[&_[data-icon]]:text-destructive",
+          warning: "[&_[data-icon]]:text-destructive",
         },
       }}
       {...props}
