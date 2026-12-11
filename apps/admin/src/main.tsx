@@ -1,6 +1,13 @@
 import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRootRoute, createRoute, createRouter, redirect, RouterProvider } from "@tanstack/react-router";
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+  lazyRouteComponent,
+  redirect,
+  RouterProvider,
+} from "@tanstack/react-router";
 import { TransportProvider } from "@connectrpc/connect-query";
 import { createConnectTransport } from "@connectrpc/connect-web";
 import { AppFrame, Screen } from "./app-frame";
@@ -56,6 +63,15 @@ const routeTree = rootRoute.addChildren([
       </Screen>
     ),
   }),
+  ...(import.meta.env.DEV
+    ? [
+        createRoute({
+          getParentRoute: () => rootRoute,
+          path: "/styleguide",
+          component: lazyRouteComponent(() => import("./styleguide"), "StyleguidePage"),
+        }),
+      ]
+    : []),
 ]);
 const router = createRouter({ routeTree });
 

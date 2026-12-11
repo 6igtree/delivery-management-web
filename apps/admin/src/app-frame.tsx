@@ -3,6 +3,7 @@ import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   Building2Icon,
   InboxIcon,
+  PaletteIcon,
   RouteIcon,
   TruckIcon,
   UserRoundIcon,
@@ -13,6 +14,7 @@ import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import {
   Sidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarGroup,
   SidebarGroupLabel,
   SidebarHeader,
@@ -47,6 +49,8 @@ const nav: { label?: string; items: NavItem[] }[] = [
   },
   { label: "会計", items: [{ label: "支払い", icon: WalletIcon, to: "/payouts" }] },
 ];
+
+const devNav: NavItem[] = import.meta.env.DEV ? [{ label: "見本帳", icon: PaletteIcon, to: "/styleguide" }] : [];
 
 function usePathname() {
   return useRouterState({ select: (state) => state.location.pathname });
@@ -94,6 +98,11 @@ function AppSidebar() {
           </SidebarGroup>
         ))}
       </SidebarContent>
+      {devNav.length > 0 && (
+        <SidebarFooter>
+          <NavMenu items={devNav} />
+        </SidebarFooter>
+      )}
     </Sidebar>
   );
 }
@@ -138,7 +147,7 @@ export function Screen({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const current = nav.flatMap((group) => group.items).find((item) => isCurrent(item, pathname));
+  const current = [...nav.flatMap((group) => group.items), ...devNav].find((item) => isCurrent(item, pathname));
   return (
     <>
       <header className="flex h-12 shrink-0 items-center gap-4 border-b pr-3 pl-4">
