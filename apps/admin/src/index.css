@@ -11,6 +11,7 @@
 @theme {
   --font-*: initial;
   --font-sans: "Inter", "Noto Sans JP", system-ui, sans-serif;
+  --font-num: "Inter", system-ui, sans-serif;
 
   --text-*: initial;
   --text-11: 11px;
@@ -150,6 +151,12 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* The tile's .num: numbers that line up, with key symbols from the system font. */
+@utility num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -159,10 +166,11 @@
     -moz-osx-font-smoothing: grayscale;
   }
   body {
-    @apply bg-background font-sans text-13 font-normal text-foreground tabular-nums;
+    @apply bg-background font-sans text-13 font-normal text-foreground;
     font-feature-settings: "cv11", "ss03";
   }
+  /* The tile draws 1.5 strokes on a 16 grid; lucide's grid is 24. */
   svg.lucide {
-    stroke-width: 1.5;
+    stroke-width: 2.25;
   }
 }

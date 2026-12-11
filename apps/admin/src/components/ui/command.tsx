@@ -164,7 +164,7 @@ function CommandShortcut({
     <span
       data-slot="command-shortcut"
       className={cn(
-        "order-last min-w-3 text-right text-11 font-medium text-muted-foreground",
+        "order-last min-w-3 text-right font-num text-11 font-medium text-muted-foreground",
         className
       )}
       {...props}
