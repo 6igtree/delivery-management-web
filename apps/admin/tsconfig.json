@@ -1,7 +1,12 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "paths": { "@/*": ["./src/*"] }
+    "paths": {
+      "@/*": ["./src/*"],
+      // shadcn components import cn from the package. Send them to the
+      // tile-aware merger instead, including components added later.
+      "cn": ["./src/lib/utils.ts"]
+    }
   },
   "include": ["src", "vite.config.ts"]
 }

@@ -15,6 +15,7 @@ import { DriversPage } from "./drivers";
 import { PayoutPage } from "./payouts";
 import { ShippersPage } from "./shippers";
 import { VehiclesPage } from "./vehicles";
+import "./index.css";
 import "./style.css";
 
 function Layout() {
