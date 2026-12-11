@@ -1,7 +1,8 @@
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon, XIcon } from "lucide-react"
+import { CheckIcon, InfoIcon, Loader2Icon, XIcon } from "lucide-react"
 import { cn } from "cn"
 
+import { StatusGlyph } from "@/components/status-glyph"
 import { buttonVariants } from "@/components/ui/button"
 
 const Toaster = ({ ...props }: ToasterProps) => {
@@ -12,8 +13,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
       icons={{
         success: <CheckIcon />,
         info: <InfoIcon />,
-        warning: <TriangleAlertIcon />,
-        error: <OctagonXIcon />,
+        warning: <StatusGlyph status="ATTENTION" />,
+        error: <StatusGlyph status="ATTENTION" />,
         loading: <Loader2Icon className="animate-spin" />,
         close: <XIcon />,
       }}
@@ -29,8 +30,6 @@ const Toaster = ({ ...props }: ToasterProps) => {
           actionButton: buttonVariants({ variant: "ghost", size: "sm" }),
           cancelButton: buttonVariants({ variant: "ghost", size: "sm" }),
           closeButton: cn(buttonVariants({ variant: "ghost", size: "icon-sm" }), "order-last"),
-          error: "[&_[data-icon]]:text-destructive",
-          warning: "[&_[data-icon]]:text-destructive",
         },
       }}
       {...props}
